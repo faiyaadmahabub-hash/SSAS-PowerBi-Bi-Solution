@@ -1,3 +1,5 @@
+> Historical detailed guide retained for reference. The current README and verification record define what was checked. Numerical report interpretations below were not recomputed; sales proportions describe the AdventureWorks sample, not external market share, and apparent period-end declines require reporting-coverage checks.
+
 # AdventureWorks Business Intelligence System
 
 A comprehensive Business Intelligence solution developed for AdventureWorks bicycle manufacturing company to support global expansion strategy through data-driven insights and analytics.
@@ -537,7 +539,7 @@ The Power BI file contains two main report pages:
 ## Key Findings
 
 ### Strengths:
-1. **Market Leadership**: 55% market share in the US demonstrates strong competitive position
+1. **Market Leadership**: 55% of the sample's recorded sales attributed to the US is a dataset composition observation, not market share
 2. **Channel Diversity**: Balanced distribution across retail, e-commerce, and distributors
 3. **Gender Equity**: Nearly perfect gender balance (50/50) in customer base
 4. **Product Success**: Mountain-200 series shows strong market acceptance
