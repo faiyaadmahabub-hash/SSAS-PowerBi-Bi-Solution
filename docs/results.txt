@@ -4,3 +4,4 @@ Calculated members: ["Total Sales Amount", "Total Cost of Products", "Internet G
 PBIX saved layout: [{"name": "Market Analytics", "visuals": 3}, {"name": "Financial Performance ", "visuals": 5}]
 NOT RUN: SQL Server/SSAS deployment, cube processing, Power BI refresh or MDX result queries.
 Sample-database values are not real company performance or market share.
+Extracted historical dashboard screenshot: original report word/media/image35.png; no refresh.

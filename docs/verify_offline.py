@@ -18,3 +18,10 @@ with zipfile.ZipFile(root/'Business Intelligence Systems Assignment.pbix') as z:
     print('PBIX saved layout:',json.dumps(pages))
 print('NOT RUN: SQL Server/SSAS deployment, cube processing, Power BI refresh or MDX result queries.')
 print('Sample-database values are not real company performance or market share.')
+
+# Preserve the exact existing dashboard image rather than fabricating a refreshed view.
+with zipfile.ZipFile(root/'BIS Report - Faiyad Mahabub.docx') as z:
+    raw=z.read('word/media/image35.png')
+assets=root/'docs/assets'; assets.mkdir(exist_ok=True)
+(assets/'historical-profitability.png').write_bytes(raw)
+print('Extracted historical dashboard screenshot: original report word/media/image35.png; no refresh.')

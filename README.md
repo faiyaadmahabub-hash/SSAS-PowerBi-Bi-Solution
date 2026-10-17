@@ -4,6 +4,10 @@ A coursework business-intelligence solution built around the AdventureWorks samp
 
 **Status:** model and report source inspected; no fresh cube deployment or Power BI refresh was performed. Report figures are sample-data analysis, not evidence of real business impact.
 
+![Historical profitability dashboard from the coursework report](docs/assets/historical-profitability.png)
+
+*Original Power BI screenshot extracted unchanged from `BIS Report - Faiyad Mahabub.docx` (`word/media/image35.png`). These are historical AdventureWorks sample-data figures, not newly refreshed results or real company performance.*
+
 ## What is implemented
 
 - Two cube measure groups: **Fact Internet Sales** and **Fact Reseller Sales**.
