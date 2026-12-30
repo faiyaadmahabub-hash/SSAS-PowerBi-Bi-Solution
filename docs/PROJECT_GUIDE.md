@@ -1,4 +1,4 @@
-> Historical detailed guide retained for reference. The current README and verification record define what was checked. Numerical report interpretations below were not recomputed; sales proportions describe the AdventureWorks sample, not external market share, and apparent period-end declines require reporting-coverage checks.
+> **Sales correction.** The saved Power BI dashboard and the original screenshots still show inflated country and customer totals. The corrected figures below use sales territory for both channels and Internet sales alone for customer groups. See the [verification record](VERIFICATION.md) for the checks and their limits. Check reporting coverage before interpreting period-end declines.
 
 # AdventureWorks Business Intelligence System
 
@@ -39,8 +39,8 @@ The system enables stakeholders to:
 
 ### Key Statistics:
 - **Headquarters**: Bothell, Washington, USA
-- **Annual Revenue**: ~RM 89.84 million (USD equivalent)
-- **Market Share**: 55% of U.S. bicycle market
+- Total sales in the sample were RM 109.81M across both channels.
+- The United States accounted for 57.4% of sales in this sample dataset. The sample does not establish market share.
 - **Employees**: 8,000
 - **Production Facilities**: Portland (USA), Dortmund (Germany), and others
 - **Markets**: North America, Europe, Asia-Pacific
@@ -72,7 +72,7 @@ This project follows the **CRISP-DM (Cross-Industry Standard Process for Data Mi
 ### CRISP-DM Phases:
 
 #### 1. Business Understanding
-- **Goal**: Expand market presence from 55% US dominance to global reach
+- Identify opportunities to expand beyond the United States.
 - **Focus**: Optimize performance between reseller and e-commerce channels
 - **Objective**: Gain a holistic view of sales performance, market trends, and customer preferences
 
@@ -240,7 +240,7 @@ Captures B2B sales through retail partners and distributors.
 - Commute Distance
 - Geography Key (Foreign)
 
-**Purpose**: Enables demographic analysis and customer segmentation
+Only Internet sales link to Customer. Use Internet sales alone for gender, marital status and customer geography.
 
 #### 2. Date Dimension
 **Attributes**:
@@ -293,7 +293,7 @@ Captures B2B sales through retail partners and distributors.
 - Sales Territory Country
 - Sales Territory Region
 
-**Purpose**: Geographic analysis and regional performance tracking
+Both measure groups link to Sales Territory. Use Sales Territory Country to group combined Internet and reseller sales by country.
 
 #### 7. Promotion Dimension
 **Attributes**:
@@ -378,24 +378,40 @@ All calculations are implemented using MDX (Multidimensional Expressions) in the
 - Shows seasonal patterns and trends
 
 ### 3. Global Sales Distribution
-**Key Findings**:
-- **Top Markets**: USA (RM 89.84M), Australia (RM 89.51M), UK (RM 83.84M)
-- **Market Share**: 55% concentrated in the United States
-- **GPM Leaders**: USA (4.87%), Australia (4.64%)
-- **Concerns**: Unknown segment (RM 80.45M) with low GPM (0.58%)
+
+The original map grouped combined sales by customer country. The cube has no relationship between reseller sales and Customer, so the full RM 80.45M in reseller sales repeated in each group. The “Unknown” row represents that same reseller total. There is no additional country or customer group.
+
+Grouping both channels by **Sales Territory Country** counts each sale once. The United States accounts for **57.4% of sales in this sample dataset**.
+
+| Country | Internet and reseller sales | Gross profit margin |
+| --- | ---: | ---: |
+| United States | RM 63.00M | about 7.1% |
+| Canada | RM 16.36M | 6.16% |
+| Australia | RM 10.66M | 33.57% |
+| United Kingdom | RM 7.67M | 18.21% |
+| France | RM 7.25M | 14.47% |
+| Germany | RM 4.88M | 22.06% |
+| **Total** | **RM 109.81M** | **11.43%** |
+
+Country amounts are rounded separately. The total uses the underlying sales amounts.
 
 ### 4. Regional Sales Growth Trends (2020-2024)
 **Key Findings**:
 - **Star Performer**: Southwest region (11.43K → 10.49M from 2020-2023)
 - **Consistent Growth**: Canada (3.65M → 6.77M)
 - **Critical Issue**: Sharp 99.6% revenue decline in 2024 across all territories
-- **Growth Rate**: Northwest increased 132% from 2020 to 2023
+- From 2021 to 2023, Northwest sales grew by about 89% and Central sales grew by about 52%.
 
 ### 5. Customer Demographics
-**Key Findings**:
-- **Gender Balance**: Female (RM 175.71M) vs. Male (RM 175.45M) - nearly equal
-- **Marital Status**: Married (RM 176.09M) vs. Single (RM 175.07M)
-- **Data Quality Issue**: RM 80.45M (18.6%) from incomplete demographic data
+
+Each breakdown covers the same **RM 29.36M in Internet sales**. The percentages measure sales value. Adding the two breakdowns together would count each purchase twice.
+
+| Breakdown | Group | Internet sales | Share of Internet sales |
+| --- | --- | ---: | ---: |
+| Gender | Female | RM 14.81M | 50.5% |
+| Gender | Male | RM 14.55M | 49.5% |
+| Marital status | Married | RM 15.19M | 51.7% |
+| Marital status | Single | RM 14.17M | 48.3% |
 
 ### 6. Sales Trend Analysis
 **Key Findings**:
@@ -404,6 +420,9 @@ All calculations are implemented using MDX (Multidimensional Expressions) in the
 - **Critical Drop**: 99.6% revenue collapse in January 2024
 
 ### 7. Channel Performance
+
+Germany recorded RM 2.89M in Internet sales. The lowest regional gross profit margins ranged from 1.16% to 1.79% across Northeast, Southeast and Central.
+
 **Key Findings**:
 - **Internet GPM**: 41.15% (highly profitable)
 - **Reseller GPM**: 0.58% (severely underperforming)
@@ -511,7 +530,7 @@ FROM [Adventure Works DW2019]
 
 ### Exploring Power BI Dashboards
 
-The Power BI file contains two main report pages:
+The Power BI file contains two main report pages. The saved map and demographic charts still display the original inflated totals. Refer to the corrected [country](#3-global-sales-distribution) and [customer](#5-customer-demographics) figures above.
 
 #### 1. Overall Market Analysis Report
 - **Global Sales Distribution**: Interactive map showing sales by country
@@ -539,18 +558,18 @@ The Power BI file contains two main report pages:
 ## Key Findings
 
 ### Strengths:
-1. **Market Leadership**: 55% of the sample's recorded sales attributed to the US is a dataset composition observation, not market share
+1. The United States leads the six countries with RM 63.00M in sales.
 2. **Channel Diversity**: Balanced distribution across retail, e-commerce, and distributors
-3. **Gender Equity**: Nearly perfect gender balance (50/50) in customer base
+3. Female and male customers account for similar shares of Internet sales (50.5% and 49.5%).
 4. **Product Success**: Mountain-200 series shows strong market acceptance
 5. **Internet Profitability**: 41.15% GPM on e-commerce channel is exceptional
 
 ### Weaknesses:
-1. **Geographic Concentration**: Over-reliance on US market (55% of revenue)
+1. The United States accounts for 57.4% of sales in this sample dataset.
 2. **Channel Profitability Gap**: Reseller channel GPM (0.58%) is critically low
 3. **High Cost Ratio**: 88.57% cost ratio limits expansion capital
 4. **Product Concentration**: 43.7% revenue from top 5 products creates risk
-5. **Data Quality**: 18.6% of revenue from customers with incomplete demographics
+5. Customer demographics cover only the Internet channel.
 
 ### Opportunities:
 1. **Digital Expansion**: High Internet GPM (41.15%) supports digital-first strategy
@@ -562,7 +581,7 @@ The Power BI file contains two main report pages:
 1. **Revenue Collapse**: 99.6% decline in early 2024 requires immediate investigation
 2. **Market Disruption**: Unexplained drops across all territories in 2024
 3. **Portfolio Risk**: Over-dependence on mountain bikes limits market flexibility
-4. **Unknown Segment**: RM 80.45M from unclassified customers/markets
+4. The saved dashboard overstates sales when it groups both channels by customer attributes.
 
 ---
 
@@ -575,11 +594,10 @@ The Power BI file contains two main report pages:
    - Identify external factors (economic, supply chain, competitive)
    - **Priority**: CRITICAL - Delay expansion until resolved
 
-2. **Improve Data Quality**
-   - Implement mandatory demographic fields in customer forms
-   - Launch targeted surveys to fill missing customer data
-   - Classify the RM 80.45M "unknown" revenue segment
-   - **Target**: Reduce incomplete data to <5%
+2. **Check country and customer totals**
+   - Group both channels by sales territory country and reconcile to RM 109.81M.
+   - Check gender and marital status separately against RM 29.36M in Internet sales.
+   - Count RM 80.45M in reseller sales once in the combined total and exclude it from customer groups.
 
 3. **Fix Reseller Channel**
    - Analyze why Reseller GPM is only 0.58%
@@ -617,7 +635,7 @@ The Power BI file contains two main report pages:
    - Focus on high-performing markets: Australia, Germany (balanced channel mix)
    - Conduct intensive market research in target Asian cities
    - Adapt product portfolio to local preferences and infrastructure
-   - **Target**: Reduce US market concentration from 55% to 40%
+   - Aim to reduce the US share of recorded sales from 57.4% to 40%.
 
 ### Long-term Actions (12+ months):
 9. **Digital Transformation**
@@ -690,4 +708,4 @@ This project is an academic assignment submitted for educational purposes at Asi
 
 ---
 
-*Last Updated: February 16, 2026*
+*Sales figures corrected on December 30, 2026.*
